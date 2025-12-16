@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Seu Nome] - [Sua Profissão]</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIÁVEIS DE COR E CONFIGURAÇÃO --- 
+           Edite aqui para mudar as cores do site inteiro facilmente.
+        */
+        :root {
+            --primary-color: #2c3e50; /* Azul Escuro (Profissionalismo) */
+            --accent-color: #d4af37;  /* Dourado (Sofisticação/Destaque) */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --bg-light: #f9f9f9;
+            --whatsapp-green: #25d366;
+        }
+
+        /* --- RESET BÁSICO --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- UTILITÁRIOS --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            background-color: #c4a030;
+        }
+        .section-padding { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .section-title span {
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 0 auto;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .logo span { color: var(--accent-color); font-weight: 400; font-size: 1rem; display: block;}
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover { color: var(--accent-color); }
+
+        /* Menu Mobile Toggle */
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-color); }
+
+        /* --- HERO (CAPA) --- */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.7)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            /* DICA: Troque a URL acima por uma foto sua ou do seu escritório */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 60px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- SOBRE --- */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .sobre-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .sobre-text h3 { color: var(--primary-color); font-size: 1.8rem; margin-bottom: 20px; }
+        .sobre-text p { margin-bottom: 15px; color: var(--text-light); }
+
+        /* --- SERVIÇOS --- */
+        .services { background-color: var(--bg-light); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid var(--accent-color);
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .service-card h3 { margin-bottom: 15px; color: var(--primary-color); }
+        .service-card p { color: var(--text-light); font-size: 0.9rem; }
+
+        /* --- DIFERENCIAIS --- */
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .dif-item i {
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .dif-item h4 { margin-bottom: 10px; color: var(--primary-color); }
+
+        /* --- DEPOIMENTOS --- */
+        .testimonials { background-color: var(--primary-color); color: var(--white); }
+        .testimonials .section-title h2 { color: var(--white); }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .test-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        .test-card .stars { color: var(--accent-color); margin-bottom: 15px; font-style: normal; }
+        .test-name {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #1a252f;
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        footer p { margin-bottom: 10px; }
+        .social-links a { color: var(--white); margin: 0 10px; font-size: 1.2rem; }
+        .social-links a:hover { color: var(--accent-color); }
+
+        /* --- BOTÃO FLUTUANTE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2000;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { background-color: #1ebe57; transform: scale(1.1); }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .sobre-grid { grid-template-columns: 1fr; }
+            .sobre-img { display: none; /* Opcional: esconder foto em telas muito pequenas */ }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/5511999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta." class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                [Seu Nome]
+                <span>[Sua Profissão/Especialidade]</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Soluções especializadas para <br> o seu momento</h1>
+            <p>Atendimento humanizado, ético e focado em resultados reais para você.</p>
+            <a href="https://wa.me/5511999999999" class="btn">Agendar Consulta</a>
+        </div>
+    </section>
+
+    <section id="sobre" class="section-padding">
+        <div class="container sobre-grid">
+            <div class="sobre-img">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Foto do Profissional">
+            </div>
+            <div class="sobre-text">
+                <h3>Sobre Mim</h3>
+                <p>Olá, sou [Seu Nome], [Sua Profissão] com mais de X anos de experiência. Minha missão é oferecer um atendimento de excelência, pautado na ética e no compromisso com o bem-estar dos meus clientes.</p>
+                <p>Graduado pela [Universidade], possuo especialização em [Sua Especialidade]. Acredito que cada caso é único e merece uma abordagem personalizada.</p>
+                <br>
+                <ul>
+                    <li><i class="fas fa-check" style="color:var(--accent-color)"></i> Especialista em [Área 1]</li>
+                    <li><i class="fas fa-check" style="color:var(--accent-color)"></i> Membro da [Associação/Ordem]</li>
+                    <li><i class="fas fa-check" style="color:var(--accent-color)"></i> +1000 atendimentos realizados</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="services section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Como posso te ajudar?</h2>
+                <span></span>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-briefcase-medical"></i> <h3>Consultoria Especializada</h3>
+                    <p>Análise detalhada do seu caso com diagnóstico preciso e plano de ação.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Acompanhamento</h3>
+                    <p>Suporte contínuo para garantir que os objetivos sejam alcançados com sucesso.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-file-signature"></i>
+                    <h3>Pareceres Técnicos</h3>
+                    <p>Elaboração de documentos e laudos com rigor técnico e validade legal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Por que me escolher?</h2>
+                <span></span>
+            </div>
+            <div class="diferenciais-grid">
+                <div class="dif-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Pontualidade</h4>
+                    <p>Respeito absoluto pelo seu tempo e agendamento.</p>
+                </div>
+                <div class="dif-item">
+                    <i class="fas fa-lock"></i>
+                    <h4>Sigilo Absoluto</h4>
+                    <p>Confidencialidade total em todas as etapas do atendimento.</p>
+                </div>
+                <div class="dif-item">
+                    <i class="fas fa-heart"></i>
+                    <h4>Humanização</h4>
+                    <p>Atendimento acolhedor focado nas suas necessidades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="testimonials section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que dizem meus clientes</h2>
+                <span></span>
+            </div>
+            <div class="test-grid">
+                <div class="test-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Excelente profissional! O atendimento superou minhas expectativas. Muito atencioso e técnico."</p>
+                    <span class="test-name">- Maria Silva</span>
+                </div>
+                <div class="test-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Me senti muito segura durante todo o processo. Recomendo de olhos fechados para quem busca qualidade."</p>
+                    <span class="test-name">- João Santos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <h3>[Seu Nome]</h3>
+            <p>[Endereço do Consultório/Escritório - Opcional]</p>
+            <p>Email: contato@seudominio.com.br</p>
+            <p>Telefone: (11) 99999-9999</p>
+            <div class="social-links" style="margin-top: 20px;">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
+            <p>&copy; <span id="year"></span> Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Atualiza o ano no rodapé automaticamente
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu Mobile Toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Efeito de sombra no header ao rolar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = "0 4px 20px rgba(0,0,0,0.1)";
+            } else {
+                header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.05)";
+            }
+        });
+    </script>
+</body>
+</html>
